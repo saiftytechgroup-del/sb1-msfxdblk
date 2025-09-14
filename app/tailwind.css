@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Tell Tailwind where my class names live */
+@source "./**/*.{js,jsx,ts,tsx}";
+
+/* Global theme tokens / base styles */
+@layer base {
+  :root { color-scheme: dark; }
+  html, body { min-height: 100%; background: #0B0F14; color: #fff; }
+}
+
+/* Component layer utilities using @apply */
+@layer components {
+  .container { @apply max-w-7xl mx-auto px-4; }
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: calc(var(--spacing) * 4);
+    padding-right: calc(var(--spacing) * 4);
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  .lead      { @apply text-lg md:text-xl text-white/80; }
+  .btn       { @apply inline-flex items-center justify-center rounded-xl px-5 py-3 font-semibold; }
+  .btn-primary { @apply bg-[#39FF14] text-black hover:opacity-90 shadow-[0_0_24px_rgba(57,255,20,0.35)]; }
+  .card      { @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur; }
+  .badge     { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-white/10 text-white/80 border border-white/10; }
+  .h1 {
+    @apply text-3xl font-extrabold mb-6;
+    @media (width >= 48rem) {
+      @apply text-5xl;
+      line-height: 1.1;
+    }
+  }
+  .h2 {
+    @apply text-xl font-bold mb-8;
+    @media (width >= 48rem) {
+      @apply text-4xl;
+      line-height: 1.2;
+    }
+  }
+  .section {
+    @apply py-16;
+    @media (width >= 48rem) {
+      @apply py-20;
+    }
+  }
+  .section-alt {
+    background-color: color-mix(in srgb, #000 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 20%, transparent);
+    }
+  }
+}

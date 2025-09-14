@@ -1,0 +1,8 @@
+# Ignore env files by default, but explicitly include .env.production for hosting
+.env
+.env.*
+!.env.production
+
+node_modules
+build
+.DS_Store
